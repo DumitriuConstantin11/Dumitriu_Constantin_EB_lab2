@@ -34,6 +34,8 @@ namespace Dumitriu_Constantin_lab2.Controllers
             }
 
             var author = await _context.Author
+                .Include(b => b.Books)
+                .AsNoTracking()
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (author == null)
             {

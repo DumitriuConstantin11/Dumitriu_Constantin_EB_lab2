@@ -18,5 +18,6 @@ namespace Dumitriu_Constantin_lab2.Data
         public DbSet<Dumitriu_Constantin_lab2.Models.Customer> Customer { get; set; } = default!;
         public DbSet<Dumitriu_Constantin_lab2.Models.Genre> Genre { get; set; } = default!;
         public DbSet<Dumitriu_Constantin_lab2.Models.Author> Author { get; set; } = default!;
+        public DbSet<Dumitriu_Constantin_lab2.Models.Order> Order { get; set; } = default!;
     }
 }

@@ -128,6 +128,9 @@ namespace Dumitriu_Constantin_lab2.Migrations
                     b.Property<int?>("CustomerID")
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("OrderDate")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("OrderID");
 
                     b.HasIndex("BookID");
@@ -140,7 +143,7 @@ namespace Dumitriu_Constantin_lab2.Migrations
             modelBuilder.Entity("Dumitriu_Constantin_lab2.Models.Book", b =>
                 {
                     b.HasOne("Dumitriu_Constantin_lab2.Models.Author", "Author")
-                        .WithMany()
+                        .WithMany("Books")
                         .HasForeignKey("AuthorID");
 
                     b.HasOne("Dumitriu_Constantin_lab2.Models.Genre", "Genre")
@@ -165,6 +168,11 @@ namespace Dumitriu_Constantin_lab2.Migrations
                     b.Navigation("Book");
 
                     b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("Dumitriu_Constantin_lab2.Models.Author", b =>
+                {
+                    b.Navigation("Books");
                 });
 
             modelBuilder.Entity("Dumitriu_Constantin_lab2.Models.Book", b =>
